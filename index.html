@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Personal Gallery</title>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #262626;
+      color: #C6C6C6;
+      padding: 32px 20px 60px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      background: #363636;
+      border: 1px solid #454545;
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid #656565;
+      flex-shrink: 0;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 6px;
+      color: #C6C6C6;
+    }
+
+    header p {
+      color: #969696;
+    }
+
+    .badge-btn {
+      background: #C6C6C6;
+      color: #262626;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: bold;
+      transition: background 0.2s ease;
+    }
+
+    .badge-btn:hover {
+      background: #969696;
+    }
+
+    /* Profile / Single-Person Showcase Card */
+    .profile-card {
+      background: #363636;
+      border: 1px solid #454545;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 32px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .profile-card > img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid #656565;
+      display: block;
+    }
+
+    .profile-card h2 {
+      color: #C6C6C6;
+    }
+
+    .profile-card p {
+      color: #969696;
+      margin-top: 6px;
+    }
+
+    /* Gallery Section */
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 14px;
+      color: #C6C6C6;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .gallery a {
+      display: block;
+      background: #363636;
+      border: 1px solid #454545;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .gallery a:hover {
+      transform: translateY(-5px);
+      border-color: #969696;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .gallery a:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Footer Nav */
+    footer {
+      text-align: center;
+      color: #656565;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #969696;
+      margin: 0 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.2s ease;
+    }
+
+    footer a:hover {
+      color: #C6C6C6;
+    }
+
+    @media (max-width: 680px) {
+      .profile-card {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-left">
+        <img class="header-icon" src="IMG_6442.jpeg" alt="Header Icon" />
+        <div>
+          <h1>Welcome to My Gallery!</h1>
+          <p>Hi! This is my gallery with all of my interests and other shenanigans i took an interest of. Btw, press the button if you wanna say hi! ૮₍ ´ ꒳ `₎ა</p>
+        </div>
+      </div>
+      <button class="badge-btn" id="greetBtn">Say Hi!</button>
+    </header>
+
+    <!-- Single-Person Feature Card -->
+    <section class="profile-card" id="profile">
+      <img src="IMG_6442.jpeg" alt="Featured Artwork" />
+      <div>
+        <h2>[Your Name]'s Gallery</h2>
+        <p>
+          A collection of black-and-white illustrations and sketches. Scroll down to browse the gallery.
+        </p>
+      </div>
+    </section>
+
+    <!-- Clickable Image Grid -->
+    <h2 class="section-title" id="gallery">My Gallery</h2>
+    <div class="gallery">
+      <a href="https://www.google.com" target="_blank">
+        <img src="IMG_6298.jpeg" alt="Artwork 1" />
+      </a>
+      <a href="https://www.youtube.com" target="_blank">
+        <img src="IMG_6442.jpeg" alt="Artwork 2" />
+      </a>
+      <a href="https://www.facebook.com" target="_blank">
+        <img src="IMG_6443.jpeg" alt="Artwork 3" />
+      </a>
+    </div>
+
+    <footer>
+      <a href="#profile">Top</a> •
+      <a href="#gallery">My Gallery</a>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("greetBtn").addEventListener("click", () => {
+      alert("Hello! Welcome to my gallery.");
+    });
+  </script>
+</body>
+</html>
