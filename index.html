@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>My Personal Gallery</title>
   <style>
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     * {
       box-sizing: border-box;
@@ -24,7 +22,6 @@
       line-height: 1.5;
     }
 
-    /* Faded GIF page background behind all boxes */
     body::before {
       content: "";
       position: fixed;
@@ -44,7 +41,6 @@
       margin: 0 auto;
     }
 
-    /* Header */
     header {
       background: #363636;
       border: 1px solid #454545;
@@ -80,9 +76,7 @@
       color: #C6C6C6;
     }
 
-    header p {
-      color: #969696;
-    }
+    header p { color: #969696; }
 
     .badge-btn {
       background: #C6C6C6;
@@ -96,11 +90,21 @@
       transition: background 0.2s ease;
     }
 
-    .badge-btn:hover {
-      background: #969696;
+    .badge-btn:hover { background: #969696; }
+
+    .about-info {
+      display: none;
+      flex-basis: 100%;
+      margin-top: 4px;
+      padding: 16px 18px;
+      background: #262626;
+      border: 1px solid #656565;
+      border-radius: 12px;
+      color: #C6C6C6;
     }
 
-    /* Profile / Single-Person Showcase Card */
+    .about-info.show { display: block; }
+
     .profile-card {
       background: #363636;
       border: 1px solid #454545;
@@ -123,16 +127,13 @@
       display: block;
     }
 
-    .profile-card h2 {
-      color: #C6C6C6;
-    }
+    .profile-card h2 { color: #C6C6C6; }
 
     .profile-card p {
       color: #969696;
       margin-top: 6px;
     }
 
-    /* Gallery Section */
     .section-title {
       font-size: 1.4rem;
       margin-bottom: 14px;
@@ -170,11 +171,8 @@
       transition: transform 0.35s ease;
     }
 
-    .gallery > div:hover img {
-      transform: scale(1.06);
-    }
+    .gallery > div:hover img { transform: scale(1.06); }
 
-    /* Footer Nav */
     footer {
       text-align: center;
       color: #656565;
@@ -189,14 +187,10 @@
       transition: color 0.2s ease;
     }
 
-    footer a:hover {
-      color: #C6C6C6;
-    }
+    footer a:hover { color: #C6C6C6; }
 
     @media (max-width: 680px) {
-      .profile-card {
-        grid-template-columns: 1fr;
-      }
+      .profile-card { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -210,35 +204,26 @@
           <p>Hi! This is my gallery with all of my interests and other shenanigans i took an interest of. Btw, press the button if you wanna say hi! ૮₍ ´ ꒳ `₎ა</p>
         </div>
       </div>
-      <button class="badge-btn" id="greetBtn">more info about me...?!</button>
+      <button class="badge-btn" id="greetBtn" type="button" aria-expanded="false" aria-controls="aboutInfo">more info about me...?!</button>
+      <p class="about-info" id="aboutInfo" role="status">
+        Hello! My whole collection is based on the interests i like—it also represents a part of me because it's the things i've consumed throughout the years.
+      </p>
     </header>
 
-    <!-- Single-Person Feature Card -->
     <section class="profile-card" id="profile">
       <img src="IMG_6442.jpeg" alt="Featured Artwork" />
       <div>
         <h2>Martha's Gallery</h2>
-        <p>
-          A collection of my interests and my fandoms. Scroll down to browse the gallery 👀
-        </p>
+        <p>A collection of my interests and my fandoms. Scroll down to browse the gallery 👀</p>
       </div>
     </section>
 
-    <!-- Image Grid -->
     <h2 class="section-title" id="gallery">My Gallery</h2>
     <div class="gallery">
-      <div>
-        <img src="IMG_6298.jpeg" alt="Artwork 1" />
-      </div>
-      <div>
-        <img src="IMG_6476.jpeg" alt="Artwork 2" />
-      </div>
-      <div>
-        <img src="IMG_6443.jpeg" alt="Artwork 3" />
-      </div>
-      <div>
-        <img src="IMG_6476.jpeg" alt="Artwork 4" />
-      </div>
+      <div><img src="IMG_6298.jpeg" alt="Artwork 1" /></div>
+      <div><img src="IMG_6476.jpeg" alt="Artwork 2" /></div>
+      <div><img src="IMG_6443.jpeg" alt="Artwork 3" /></div>
+      <div><img src="IMG_6476.jpeg" alt="Artwork 4" /></div>
     </div>
 
     <footer>
@@ -248,8 +233,13 @@
   </div>
 
   <script>
-    document.getElementById("greetBtn").addEventListener("click", () => {
-      alert("Hello! My whole collection is based on the interests i like—it also represents a part of me because it's the things i've consumed throughout the years.");
+    const greetBtn = document.getElementById("greetBtn");
+    const aboutInfo = document.getElementById("aboutInfo");
+
+    greetBtn.addEventListener("click", () => {
+      const isShowing = aboutInfo.classList.toggle("show");
+      greetBtn.setAttribute("aria-expanded", String(isShowing));
+      greetBtn.textContent = isShowing ? "hide info...?!" : "more info about me...?!";
     });
   </script>
 </body>
