@@ -121,6 +121,7 @@
     .badge-btn:hover { background: #969696; }
 
     .badge-btn:focus-visible,
+    .spotify-play:focus-visible,
     footer a:focus-visible {
       outline: 3px solid #C6C6C6;
       outline-offset: 4px;
@@ -197,12 +198,24 @@
       line-height: 1;
     }
 
-    .spotify-player {
-      width: 300px;
-      max-width: 45%;
-      height: 80px;
-      border: none;
-      border-radius: 12px;
+    .spotify-play {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      border-radius: 50%;
+      background: #969696;
+      color: #262626;
+      text-decoration: none;
+      font-size: 1.1rem;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .spotify-play:hover {
+      background: #C6C6C6;
+      transform: scale(1.06);
     }
 
     .gallery {
@@ -279,16 +292,6 @@
         padding: 20px;
       }
 
-      .gallery-heading-row {
-        align-items: stretch;
-        flex-direction: column;
-      }
-
-      .spotify-player {
-        width: 100%;
-        max-width: 100%;
-      }
-
       .gallery {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 14px;
@@ -321,12 +324,14 @@
       .gallery > div,
       .gallery img,
       .badge-btn,
+      .spotify-play,
       footer a {
         transition: none;
       }
 
       .gallery > div:hover,
-      .gallery > div:hover img {
+      .gallery > div:hover img,
+      .spotify-play:hover {
         transform: none;
       }
     }
@@ -361,13 +366,13 @@
         <span class="music-icon" aria-hidden="true">♪</span>
         <h2 class="section-title" id="gallery">My Gallery</h2>
       </div>
-      <iframe
-        class="spotify-player"
-        src="https://open.spotify.com/embed/track/3BaKLTlA5X7ApOxDMSZtoY?utm_source=generator"
-        title="Spotify music player"
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        loading="lazy">
-      </iframe>
+      <a
+        class="spotify-play"
+        href="https://open.spotify.com/track/3BaKLTlA5X7ApOxDMSZtoY?si=VELf9RjPSU6NRQiFw809hQ&utm_source=copy-link"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Play the song on Spotify (opens in a new tab)"
+        title="Play on Spotify">▶</a>
     </div>
 
     <div class="gallery">
