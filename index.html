@@ -121,7 +121,6 @@
     .badge-btn:hover { background: #969696; }
 
     .badge-btn:focus-visible,
-    .spotify-play:focus-visible,
     footer a:focus-visible {
       outline: 3px solid #C6C6C6;
       outline-offset: 4px;
@@ -173,49 +172,10 @@
       font-family: "Acidic", Arial, Helvetica, sans-serif;
     }
 
-    .gallery-heading-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      margin-bottom: 14px;
-    }
-
-    .gallery-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
     .section-title {
       font-size: 1.4rem;
+      margin-bottom: 14px;
       color: #969696;
-    }
-
-    .music-icon {
-      color: #969696;
-      font-size: 1.25rem;
-      line-height: 1;
-    }
-
-    .spotify-play {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      flex: 0 0 44px;
-      border-radius: 50%;
-      background: #969696;
-      color: #262626;
-      text-decoration: none;
-      font-size: 1.1rem;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .spotify-play:hover {
-      background: #C6C6C6;
-      transform: scale(1.06);
     }
 
     .gallery {
@@ -282,9 +242,7 @@
         align-items: flex-start;
       }
 
-      .badge-btn {
-        width: 100%;
-      }
+      .badge-btn { width: 100%; }
 
       .profile-card {
         grid-template-columns: 180px 1fr;
@@ -304,9 +262,7 @@
         height: 48px;
       }
 
-      .profile-card {
-        grid-template-columns: 1fr;
-      }
+      .profile-card { grid-template-columns: 1fr; }
 
       .profile-card > img {
         height: clamp(220px, 75vw, 300px);
@@ -324,14 +280,12 @@
       .gallery > div,
       .gallery img,
       .badge-btn,
-      .spotify-play,
       footer a {
         transition: none;
       }
 
       .gallery > div:hover,
-      .gallery > div:hover img,
-      .spotify-play:hover {
+      .gallery > div:hover img {
         transform: none;
       }
     }
@@ -361,20 +315,7 @@
       </div>
     </section>
 
-    <div class="gallery-heading-row">
-      <div class="gallery-title">
-        <span class="music-icon" aria-hidden="true">♪</span>
-        <h2 class="section-title" id="gallery">My Gallery</h2>
-      </div>
-      <a
-        class="spotify-play"
-        href="https://open.spotify.com/track/3BaKLTlA5X7ApOxDMSZtoY?si=VELf9RjPSU6NRQiFw809hQ&utm_source=copy-link"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Play the song on Spotify (opens in a new tab)"
-        title="Play on Spotify">▶</a>
-    </div>
-
+    <h2 class="section-title" id="gallery">My Gallery</h2>
     <div class="gallery">
       <div><img src="IMG_6298.jpeg" alt="Artwork 1" width="800" height="1000" loading="lazy" /></div>
       <div><img src="IMG_6481.jpeg" alt="Artwork 2" width="800" height="1000" loading="lazy" /></div>
