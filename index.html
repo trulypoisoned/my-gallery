@@ -124,10 +124,7 @@
     }
 
     .badge-btn:focus-visible,
-    footer a:focus-visible,
-    .cat-hunt-start:focus-visible,
-    .restart-hunt:focus-visible,
-    .hidden-cat:focus-visible {
+    footer a:focus-visible {
       outline: 3px solid #C6C6C6;
       outline-offset: 4px;
     }
@@ -184,39 +181,6 @@
       color: #969696;
     }
 
-    .cat-hunt {
-      background: #363636;
-      border: 1px solid #454545;
-      border-radius: 16px;
-      padding: 16px 18px;
-      margin-bottom: 20px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .hunt-status {
-      color: #969696;
-      font-family: "Acidic", Arial, Helvetica, sans-serif;
-    }
-
-    .cat-hunt-start,
-    .restart-hunt {
-      border: 1px solid #656565;
-      border-radius: 999px;
-      background: #262626;
-      color: #C6C6C6;
-      min-height: 42px;
-      padding: 8px 16px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    .restart-hunt { display: none; }
-
     .gallery {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -252,44 +216,6 @@
 
     .gallery > div:hover img { transform: scale(1.06); }
 
-    .hidden-cat {
-      display: none;
-      position: absolute;
-      z-index: 3;
-      width: 46px;
-      height: 46px;
-      border: 2px solid #C6C6C6;
-      border-radius: 50%;
-      background: #363636;
-      color: #C6C6C6;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
-      cursor: pointer;
-      font-size: 24px;
-      line-height: 42px;
-      text-align: center;
-    }
-
-    .hidden-cat.active { display: block; }
-
-    .hidden-cat.found {
-      background: #969696;
-      color: #262626;
-      animation: found-pop 0.45s ease;
-    }
-
-    @keyframes found-pop {
-      50% { transform: scale(1.35) rotate(12deg); }
-    }
-
-    .game-won {
-      animation: celebrate 0.7s ease;
-      border-color: #C6C6C6;
-    }
-
-    @keyframes celebrate {
-      50% { transform: scale(1.02); box-shadow: 0 0 24px rgba(198, 198, 198, 0.55); }
-    }
-
     footer {
       text-align: center;
       color: #656565;
@@ -320,9 +246,7 @@
         align-items: flex-start;
       }
 
-      .badge-btn,
-      .cat-hunt-start,
-      .restart-hunt { width: 100%; }
+      .badge-btn { width: 100%; }
 
       .profile-card {
         grid-template-columns: 180px 1fr;
@@ -352,12 +276,6 @@
         grid-template-columns: 1fr;
         gap: 16px;
       }
-
-      .hidden-cat {
-        width: 42px;
-        height: 42px;
-        line-height: 38px;
-      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -374,9 +292,6 @@
       .gallery > div:hover img {
         transform: none;
       }
-
-      .hidden-cat.found,
-      .game-won { animation: none; }
     }
   </style>
 </head>
@@ -392,7 +307,7 @@
       </div>
       <button class="badge-btn" id="greetBtn" type="button" aria-expanded="false" aria-controls="aboutInfo">more info about me...?!</button>
       <p class="about-info" id="aboutInfo" role="status">
-        Hello! My whole collection is based on the interests i like—it also represents a part of me because it's the things i've consumed throughout the years. To whoever views this, i hope you'll get to know me more with the pictures showed and also take up an interest in them🥰
+        Hello! My whole collection is based on the interests i like—it also represents a part of me because it's the things i've consumed throughout the years. To whoever views this, i hope you'll g[...]
       </p>
     </header>
 
@@ -404,23 +319,17 @@
       </div>
     </section>
 
-    <div class="cat-hunt" id="catHunt">
-      <p class="hunt-status" id="huntStatus" role="status">Hidden cat game: 0 / 5 found</p>
-      <button class="cat-hunt-start" id="catHuntStart" type="button">Play mini-game</button>
-      <button class="restart-hunt" id="restartHunt" type="button">Play again</button>
-    </div>
-
     <h2 class="section-title" id="gallery">My Gallery</h2>
     <div class="gallery">
-      <div><img src="IMG_6298.jpeg" alt="Artwork 1" width="800" height="1000" loading="lazy" /><button class="hidden-cat" type="button" aria-label="Hidden cat">🐱</button></div>
-      <div><img src="IMG_6481.jpeg" alt="Artwork 2" width="800" height="1000" loading="lazy" /><button class="hidden-cat" type="button" aria-label="Hidden cat">🐱</button></div>
-      <div><img src="IMG_6443.jpeg" alt="Artwork 3" width="800" height="1000" loading="lazy" /><button class="hidden-cat" type="button" aria-label="Hidden cat">🐱</button></div>
-      <div><img src="IMG_6476.jpeg" alt="Artwork 4" width="800" height="1000" loading="lazy" /><button class="hidden-cat" type="button" aria-label="Hidden cat">🐱</button></div>
-      <div><img src="IMG_6484.jpeg" alt="Artwork 5" width="800" height="1000" loading="lazy" /><button class="hidden-cat" type="button" aria-label="Hidden cat">🐱</button></div>
-      <div><img src="IMG_6485.jpeg" alt="Artwork 6" width="800" height="1000" loading="lazy" /><button class="hidden-cat" type="button" aria-label="Hidden cat">🐱</button></div>
-      <div><img src="IMG_6473.jpeg" alt="Artwork 7" width="800" height="1000" loading="lazy" /><button class="hidden-cat" type="button" aria-label="Hidden cat">🐱</button></div>
-      <div><img src="IMG_6486.jpeg" alt="Artwork 8" width="800" height="1000" loading="lazy" /><button class="hidden-cat" type="button" aria-label="Hidden cat">🐱</button></div>
-      <div><img src="IMG_6472.jpeg" alt="Artwork 9" width="800" height="1000" loading="lazy" /><button class="hidden-cat" type="button" aria-label="Hidden cat">🐱</button></div>
+      <div><img src="IMG_6298.jpeg" alt="Artwork 1" width="800" height="1000" loading="lazy" /></div>
+      <div><img src="IMG_6481.jpeg" alt="Artwork 2" width="800" height="1000" loading="lazy" /></div>
+      <div><img src="IMG_6443.jpeg" alt="Artwork 3" width="800" height="1000" loading="lazy" /></div>
+      <div><img src="IMG_6476.jpeg" alt="Artwork 4" width="800" height="1000" loading="lazy" /></div>
+      <div><img src="IMG_6484.jpeg" alt="Artwork 5" width="800" height="1000" loading="lazy" /></div>
+      <div><img src="IMG_6485.jpeg" alt="Artwork 6" width="800" height="1000" loading="lazy" /></div>
+      <div><img src="IMG_6473.jpeg" alt="Artwork 7" width="800" height="1000" loading="lazy" /></div>
+      <div><img src="IMG_6486.jpeg" alt="Artwork 8" width="800" height="1000" loading="lazy" /></div>
+      <div><img src="IMG_6472.jpeg" alt="Artwork 9" width="800" height="1000" loading="lazy" /></div>
     </div>
 
     <footer>
@@ -438,65 +347,6 @@
       greetBtn.setAttribute("aria-expanded", String(isShowing));
       greetBtn.textContent = isShowing ? "hide info...?!" : "more info about me...?!";
     });
-
-    const catHuntStart = document.getElementById("catHuntStart");
-    const restartHunt = document.getElementById("restartHunt");
-    const huntStatus = document.getElementById("huntStatus");
-    const catHunt = document.getElementById("catHunt");
-    const cats = Array.from(document.querySelectorAll(".hidden-cat"));
-    const totalCats = 5;
-    let foundCats = 0;
-
-    function hideAllCats() {
-      cats.forEach(cat => {
-        cat.classList.remove("active", "found");
-        cat.disabled = false;
-        cat.style.left = "";
-        cat.style.top = "";
-      });
-    }
-
-    function startHunt() {
-      hideAllCats();
-      foundCats = 0;
-      huntStatus.textContent = "Hidden cat game: 0 / 5 found";
-      catHunt.classList.remove("game-won");
-      catHuntStart.textContent = "Hide and seek started!";
-      catHuntStart.disabled = true;
-      restartHunt.style.display = "none";
-
-      const shuffled = [...cats].sort(() => Math.random() - 0.5);
-
-      shuffled.slice(0, totalCats).forEach(cat => {
-        cat.classList.add("active");
-        cat.style.left = `${10 + Math.random() * 78}%`;
-        cat.style.top = `${10 + Math.random() * 78}%`;
-      });
-
-      document.getElementById("gallery").scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    cats.forEach(cat => {
-      cat.addEventListener("click", () => {
-        if (!cat.classList.contains("active") || cat.classList.contains("found")) return;
-
-        cat.classList.add("found");
-        cat.disabled = true;
-        foundCats += 1;
-        huntStatus.textContent = `Hidden cat game: ${foundCats} / ${totalCats} found`;
-
-        if (foundCats === totalCats) {
-          huntStatus.textContent = "You found every cat! Secret cat expert unlocked 🐾";
-          catHunt.classList.add("game-won");
-          catHuntStart.disabled = false;
-          catHuntStart.textContent = "Game complete!";
-          restartHunt.style.display = "inline-block";
-        }
-      });
-    });
-
-    catHuntStart.addEventListener("click", startHunt);
-    restartHunt.addEventListener("click", startHunt);
   </script>
 </body>
 </html>
