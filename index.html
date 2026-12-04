@@ -47,10 +47,14 @@
     .artwork:hover { border-color: var(--muted); box-shadow: 0 12px 28px rgba(0,0,0,.52); }
     .artwork img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease, filter .35s ease; }
     .artwork:hover img { filter: brightness(.82); }
-    .artwork::before { content: attr(data-label); position: absolute; z-index: 2; left: 12px; top: 12px; max-width: calc(100% - 24px); opacity: 0; transform: translateY(-6px); padding: 5px 9px; border: 1px solid rgba(198,198,198,.5); border-radius: 999px; background: rgba(38,38,38,.78); color: var(--light); font-size: .72rem; letter-spacing: .04em; transition: opacity .25s ease, transform .25s ease; }
+    .artwork::before { content: attr(data-label); position: absolute; z-index: 5; left: 12px; top: 12px; max-width: calc(100% - 24px); opacity: 0; transform: translateY(-6px); padding: 5px 9px; border: 1px solid rgba(198,198,198,.5); border-radius: 999px; background: rgba(38,38,38,.78); color: var(--light); font-size: .72rem; letter-spacing: .04em; transition: opacity .25s ease, transform .25s ease; }
     .artwork:hover::before, .artwork:focus-visible::before { opacity: 1; transform: translateY(0); }
-    .artwork::after { content: "✦"; position: absolute; z-index: 3; width: 30px; height: 30px; display: grid; place-items: center; right: 12px; bottom: 12px; border-radius: 50%; color: #fff; background: rgba(38,38,38,.7); border: 1px solid rgba(198,198,198,.7); text-shadow: 0 0 8px #fff; opacity: .72; }
+    .artwork::after { content: "✦"; position: absolute; z-index: 5; width: 30px; height: 30px; display: grid; place-items: center; right: 12px; bottom: 12px; border-radius: 50%; color: #fff; background: rgba(38,38,38,.7); border: 1px solid rgba(198,198,198,.7); text-shadow: 0 0 8px #fff; opacity: .72; }
     .artwork.discovered::after { content: "✓"; background: var(--light); color: var(--night); box-shadow: 0 0 14px rgba(198,198,198,.8); }
+
+    .artwork-fog { position: absolute; z-index: 3; inset: -18%; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at 20% 55%, rgba(235,235,235,.48) 0 8%, transparent 24%), radial-gradient(ellipse at 58% 48%, rgba(220,220,220,.38) 0 10%, transparent 27%), radial-gradient(ellipse at 82% 62%, rgba(240,240,240,.42) 0 7%, transparent 23%), linear-gradient(90deg, transparent 0%, rgba(220,220,220,.14) 50%, transparent 100%); filter: blur(8px); transform: translateX(-18%) scale(.9); transition: opacity .45s ease, transform 1.1s ease; }
+    .artwork:hover .artwork-fog, .artwork:focus-visible .artwork-fog { opacity: .95; transform: translateX(10%) scale(1.08); animation: fogDrift 3s ease-in-out infinite alternate; }
+    @keyframes fogDrift { to { transform: translateX(-5%) scale(1.12); } }
 
     footer { text-align: center; color: #656565; font-size: .9rem; }
     footer a { color: var(--muted); margin: 0 8px; text-decoration: none; font-weight: bold; transition: color .2s ease; }
@@ -68,7 +72,8 @@
     .gift-card { width: min(520px,100%); text-align: center; padding: 32px 24px; }
     .gift-card h2 { font-family: "Rascal", Arial, sans-serif; font-size: clamp(1.5rem,5vw,2.1rem); margin: 10px 0; }
     .gift-card p { max-width: 390px; margin: 0 auto 18px; color: var(--muted); }
-    .gift-box { font-size: 4rem; line-height: 1.2; margin: 8px 0 16px; filter: drop-shadow(0 0 15px rgba(198,198,198,.35)); }
+    .gift-box { width: min(260px,72%); aspect-ratio: 1.18 / 1; margin: 8px auto 16px; border: 1px solid #656565; border-radius: 12px; overflow: hidden; filter: drop-shadow(0 0 15px rgba(198,198,198,.35)); }
+    .gift-icon { width: 100%; height: 100%; display: block; object-fit: cover; }
     .gift-note { display: none; margin: 20px auto 0 !important; padding: 28px 22px; border: 1px solid rgba(198,198,198,.75); border-radius: 12px; background: linear-gradient(rgba(38,38,38,.72),rgba(38,38,38,.82)), url("IMG_6582.jpeg") center / cover no-repeat; color: #fff !important; text-shadow: 0 2px 8px rgba(0,0,0,.9); font-family: "Acidic",Arial,sans-serif; animation: reveal .5s ease-out; }
     .gift-note.show { display: block; }
     .gift-waste-line { display: block; margin-top: 16px; font-family: "Rascal",Arial,sans-serif; font-size: 1.15rem; color: #fff; }
@@ -96,7 +101,7 @@
     }
     @media (pointer:coarse) { .star:not(.touch-star) { display:none; } }
     @media (prefers-reduced-motion:reduce) {
-      html { scroll-behavior:auto; } .star,.moth,.spark { display:none; } .artwork,.artwork img,.badge-btn,footer a { transition:none; }
+      html { scroll-behavior:auto; } .star,.moth,.spark,.artwork-fog { display:none; } .artwork,.artwork img,.badge-btn,footer a { transition:none; }
       .artwork:hover,.artwork:hover img { transform:none; } .modal-card,.about-info.show,.gift-note.show { animation:none; }
     }
   </style>
@@ -123,15 +128,15 @@
     <div class="gallery-heading"><h2 class="section-title" id="gallery">My Gallery</h2><p class="discovery-counter" id="discoveryCounter" aria-live="polite">Seen: 0 / 9</p></div>
 
     <div class="gallery">
-      <button class="artwork" type="button" data-label="static signal" data-title="A signal in the static" data-secret="I kept this one because it feels like hearing your name in a dream—soft, impossible, and somehow familiar."><img src="IMG_6298.jpeg" alt="Artwork 1" width="800" height="1000" loading="lazy" /></button>
-      <button class="artwork" type="button" data-label="borrowed memory" data-title="A borrowed memory" data-secret="Maybe it belongs to a place I have never been. Still, looking at it feels a little like coming home."><img src="IMG_6481.jpeg" alt="Artwork 2" width="800" height="1000" loading="lazy" /></button>
-      <button class="artwork" type="button" data-label="small constellation" data-title="A small constellation" data-secret="Somewhere between the bright parts, a pattern waits. I think it has been trying to tell us something kind."><img src="IMG_6443.jpeg" alt="Artwork 3" width="800" height="1000" loading="lazy" /></button>
-      <button class="artwork" type="button" data-label="closed door" data-title="The door left ajar" data-secret="The room is quiet now, but I can almost hear the laughter that used to live there."><img src="IMG_6476.jpeg" alt="Artwork 4" width="800" height="1000" loading="lazy" /></button>
-      <button class="artwork" type="button" data-label="familiar stranger" data-title="Someone I almost remember" data-secret="A face can be a whole unfinished story. I wonder what it would say if we had one more minute together."><img src="IMG_6484.jpeg" alt="Artwork 5" width="800" height="1000" loading="lazy" /></button>
-      <button class="artwork" type="button" data-label="moonlit fragment" data-title="A piece of the moon" data-secret="The night must have dropped this by accident. I hope it doesn't mind that I decided to keep it safe."><img src="IMG_6485.jpeg" alt="Artwork 6" width="800" height="1000" loading="lazy" /></button>
-      <button class="artwork" type="button" data-label="strange kindness" data-title="A kindness in the dark" data-secret="Even the strangest places can be gentle. Sometimes that is the bravest thing about them."><img src="IMG_6473.jpeg" alt="Artwork 7" width="800" height="1000" loading="lazy" /></button>
-      <button class="artwork" type="button" data-label="changing map" data-title="The map that moved" data-secret="I swear the path was different yesterday. Maybe it changes when someone finally notices where they are."><img src="IMG_6486.jpeg" alt="Artwork 8" width="800" height="1000" loading="lazy" /></button>
-      <button class="artwork" type="button" data-label="last piece" data-title="The last little light" data-secret="You made it to the end. Take this small light with you; the world can be a strange place, but you don't have to wander it alone."><img src="IMG_6472.jpeg" alt="Artwork 9" width="800" height="1000" loading="lazy" /></button>
+      <button class="artwork" type="button" data-label="static signal" data-title="A signal in the static" data-secret="I kept this one because it feels like hearing your name in a dream—soft, impossible, and somehow familiar."><img src="IMG_6298.jpeg" alt="Artwork 1" width="800" height="1000" loading="lazy" /><span class="artwork-fog"></span></button>
+      <button class="artwork" type="button" data-label="borrowed memory" data-title="A borrowed memory" data-secret="Maybe it belongs to a place I have never been. Still, looking at it feels a little like coming home."><img src="IMG_6481.jpeg" alt="Artwork 2" width="800" height="1000" loading="lazy" /><span class="artwork-fog"></span></button>
+      <button class="artwork" type="button" data-label="small constellation" data-title="A small constellation" data-secret="Somewhere between the bright parts, a pattern waits. I think it has been trying to tell us something kind."><img src="IMG_6443.jpeg" alt="Artwork 3" width="800" height="1000" loading="lazy" /><span class="artwork-fog"></span></button>
+      <button class="artwork" type="button" data-label="closed door" data-title="The door left ajar" data-secret="The room is quiet now, but I can almost hear the laughter that used to live there."><img src="IMG_6476.jpeg" alt="Artwork 4" width="800" height="1000" loading="lazy" /><span class="artwork-fog"></span></button>
+      <button class="artwork" type="button" data-label="familiar stranger" data-title="Someone I almost remember" data-secret="A face can be a whole unfinished story. I wonder what it would say if we had one more minute together."><img src="IMG_6484.jpeg" alt="Artwork 5" width="800" height="1000" loading="lazy" /><span class="artwork-fog"></span></button>
+      <button class="artwork" type="button" data-label="moonlit fragment" data-title="A piece of the moon" data-secret="The night must have dropped this by accident. I hope it doesn't mind that I decided to keep it safe."><img src="IMG_6485.jpeg" alt="Artwork 6" width="800" height="1000" loading="lazy" /><span class="artwork-fog"></span></button>
+      <button class="artwork" type="button" data-label="strange kindness" data-title="A kindness in the dark" data-secret="Even the strangest places can be gentle. Sometimes that is the bravest thing about them."><img src="IMG_6473.jpeg" alt="Artwork 7" width="800" height="1000" loading="lazy" /><span class="artwork-fog"></span></button>
+      <button class="artwork" type="button" data-label="changing map" data-title="The map that moved" data-secret="I swear the path was different yesterday. Maybe it changes when someone finally notices where they are."><img src="IMG_6486.jpeg" alt="Artwork 8" width="800" height="1000" loading="lazy" /><span class="artwork-fog"></span></button>
+      <button class="artwork" type="button" data-label="last piece" data-title="The last little light" data-secret="You made it to the end. Take this small light with you; the world can be a strange place, but you don't have to wander it alone."><img src="IMG_6472.jpeg" alt="Artwork 9" width="800" height="1000" loading="lazy" /><span class="artwork-fog"></span></button>
     </div>
 
     <footer><a href="#profile">Top</a> • <a href="#gallery">My Gallery</a></footer>
@@ -148,7 +153,7 @@
   <div class="modal" id="giftModal" role="dialog" aria-modal="true" aria-labelledby="giftTitle">
     <div class="modal-card gift-card">
       <button class="modal-close" id="giftClose" type="button" aria-label="Close surprise">×</button>
-      <div class="gift-box" aria-hidden="true">🎁</div>
+      <div class="gift-box"><img class="gift-icon" src="IMG_6587.jpeg" alt="A mysterious gift" /></div>
       <h2 id="giftTitle">A little something for you</h2>
       <p>You found every last little world. The gallery saved one small thing just for you.</p>
       <button class="badge-btn" id="openGift" type="button">unwrap your surprise ✦</button>
@@ -201,7 +206,6 @@
       const found = seen.size;
       counter.textContent = found === artworks.length ? "All 9 worlds visited ✦" : `Seen: ${found} / ${artworks.length}`;
       try { localStorage.setItem("galleryDiscoveries", JSON.stringify([...seen])); } catch {}
-      return found === artworks.length;
     }
     function openArtwork(artwork) {
       const image = artwork.querySelector("img");
@@ -276,7 +280,7 @@
       lastStar = now;
       makeStar(event.clientX, event.clientY);
     });
-    document.addElementListener("pointerdown", event => {
+    document.addEventListener("pointerdown", event => {
       if (event.pointerType !== "touch" || reducedMotion.matches) return;
       for (let i = 0; i < 4; i++) {
         window.setTimeout(() => makeStar(event.clientX + (Math.random() - .5) * 32, event.clientY + (Math.random() - .5) * 32, true), i * 70);
