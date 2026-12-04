@@ -27,7 +27,7 @@
 
     .badge-btn { background: var(--light); color: var(--night); border: none; border-radius: 999px; min-height: 44px; padding: 10px 18px; cursor: pointer; font-size: .95rem; font-weight: bold; transition: background .2s ease, transform .2s ease, box-shadow .2s ease; flex-shrink: 0; }
     .badge-btn:hover { background: var(--muted); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(198,198,198,.12); }
-    .badge-btn:focus-visible, footer a:focus-visible, .artwork:focus-visible, .modal-close:focus-visible, .drawer-tab:focus-visible { outline: 3px solid var(--light); outline-offset: 4px; }
+    .badge-btn:focus-visible, footer a:focus-visible, .artwork:focus-visible, .modal-close:focus-visible { outline: 3px solid var(--light); outline-offset: 4px; }
     .mood-btn { width: 44px; padding: 0; font-size: 1.15rem; }
 
     .about-info { display: none; flex-basis: 100%; margin-top: 4px; padding: 16px 18px; background: var(--night); border: 1px solid #656565; border-radius: 12px; color: var(--light); }
@@ -36,7 +36,7 @@
     .profile-card { background: var(--panel); border: 1px solid var(--edge); border-radius: 16px; padding: 24px; margin-bottom: 32px; box-shadow: 0 6px 18px rgba(0,0,0,.35); display: grid; grid-template-columns: minmax(180px,220px) 1fr; gap: 24px; align-items: center; }
     .profile-card > img { width: 100%; height: 240px; object-fit: cover; border-radius: 12px; border: 1px solid #656565; display: block; }
     .profile-card h2 { color: var(--light); font-family: "Sidewalk", Arial, sans-serif; }
-    .profile-card p { color: var(--muted); margin-top: 6px; font-family: "Acidic", Arial, sans-serif; }
+    .profile-card p { max-width: 680px; color: var(--muted); margin-top: 8px; font-family: "Acidic", Arial, sans-serif; }
 
     .gallery-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
     .section-title { font-size: 1.4rem; color: var(--muted); }
@@ -65,15 +65,8 @@
     .modal-copy p { color: var(--muted); margin-top: 5px; }
     .modal-close { position: absolute; top: 28px; right: 28px; z-index: 2; width: 42px; height: 42px; border: 1px solid #656565; border-radius: 50%; background: var(--night); color: var(--light); cursor: pointer; font-size: 1.3rem; }
 
-    .drawer-tab { position: fixed; z-index: 18; left: 50%; bottom: 0; transform: translateX(-50%); border: 1px solid #656565; border-bottom: 0; border-radius: 12px 12px 0 0; background: var(--panel); color: var(--light); padding: 9px 16px 8px; cursor: pointer; box-shadow: 0 -5px 18px rgba(0,0,0,.25); }
-    .lost-drawer { position: fixed; z-index: 17; left: 50%; bottom: 0; width: min(420px,calc(100% - 28px)); transform: translate(-50%,100%); background: var(--panel); border: 1px solid #656565; border-bottom: 0; border-radius: 16px 16px 0 0; padding: 20px; box-shadow: 0 -12px 35px rgba(0,0,0,.45); transition: transform .38s cubic-bezier(.2,.8,.2,1); }
-    .lost-drawer.open { transform: translate(-50%,0); }
-    .lost-drawer h3 { font-family: "Sidewalk",Arial,sans-serif; margin-bottom: 6px; }
-    .lost-drawer p { color: var(--muted); font-family: "Acidic",Arial,sans-serif; }
-
     .star, .spark { position: fixed; z-index: 50; pointer-events: none; }
-    .star { width: 5px; height: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 7px #fff,0 0 14px rgba(198,198,198,.8); animation: starFade .75s ease-out forwards; }
-    .star::after { content: ""; position: absolute; inset: 2px -4px; background: inherit; filter: blur(2px); }
+    .star { width: 18px; height: 18px; background: url("Untitled136_20261204215742.jpeg") center / cover no-repeat; border-radius: 50%; filter: drop-shadow(0 0 5px rgba(198,198,198,.9)); animation: starFade .75s ease-out forwards; }
     .spark { font-size: 14px; animation: sparkFloat 1.1s ease-out forwards; }
     .moth { position: fixed; z-index: 1; pointer-events: none; color: var(--light); font-size: 18px; opacity: .25; filter: drop-shadow(0 0 5px var(--light)); animation: mothDrift var(--duration) linear infinite alternate; }
 
@@ -84,7 +77,7 @@
     @keyframes mothDrift { 0% { transform: translate(0,0) rotate(-8deg); } 100% { transform: translate(var(--mx),var(--my)) rotate(10deg); } }
 
     @media (max-width:760px) {
-      body { padding: 20px 14px 70px; padding-left: max(14px,env(safe-area-inset-left)); padding-right: max(14px,env(safe-area-inset-right)); }
+      body { padding: 20px 14px 40px; padding-left: max(14px,env(safe-area-inset-left)); padding-right: max(14px,env(safe-area-inset-right)); }
       header { padding: 20px; } .header-left { flex-basis: 100%; align-items: flex-start; } .header-actions { width: 100%; } .header-actions .badge-btn:first-child { flex: 1; }
       .profile-card { grid-template-columns: 180px 1fr; gap: 18px; padding: 20px; } .gallery { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
     }
@@ -94,7 +87,7 @@
     }
     @media (pointer:coarse) { .star { display:none; } }
     @media (prefers-reduced-motion:reduce) {
-      html { scroll-behavior:auto; } .star,.moth,.spark { display:none; } .artwork,.artwork img,.badge-btn,footer a,.lost-drawer { transition:none; }
+      html { scroll-behavior:auto; } .star,.moth,.spark { display:none; } .artwork,.artwork img,.badge-btn,footer a { transition:none; }
       .artwork:hover,.artwork:hover img { transform:none; } .modal-card,.about-info.show { animation:none; }
     }
   </style>
@@ -110,12 +103,12 @@
         <button class="badge-btn" id="greetBtn" type="button" aria-expanded="false" aria-controls="aboutInfo">more info about me...?!</button>
         <button class="badge-btn mood-btn" id="moodBtn" type="button" aria-label="Change gallery mood" title="Change gallery mood">☾</button>
       </div>
-      <p class="about-info" id="aboutInfo" role="status">Hello! My whole collection is based on the interests i like—it also represents a part of me because it's the things i've consumed throughout the years. To whoever views this, i hope you'll get to know me a little better! ✦</p>
+      <p class="about-info" id="aboutInfo" role="status">These are the little worlds I have carried with me—the ones that made ordinary days feel a little more strange, beautiful, and alive. Thank you for wandering here. Maybe you will find a piece of yourself between them.</p>
     </header>
 
     <section class="profile-card" id="profile">
       <img src="IMG_6442.jpeg" alt="Martha's featured artwork" width="220" height="240" />
-      <div><h2>Martha's Gallery</h2><p>A collection of my interests and my fandoms. Scroll down to browse the gallery 👀</p></div>
+      <div><h2>Martha's Gallery</h2><p>Not quite a collection, but a trail of things left glowing: the stories, colors, and strange little worlds that have followed me home. Wander slowly—some pieces keep secrets.</p></div>
     </section>
 
     <div class="gallery-heading"><h2 class="section-title" id="gallery">My Gallery</h2><p class="discovery-counter" id="discoveryCounter" aria-live="polite">Secrets found: 0 / 9</p></div>
@@ -135,12 +128,6 @@
     <footer><a href="#profile">Top</a> • <a href="#gallery">My Gallery</a></footer>
   </div>
 
-  <button class="drawer-tab" id="drawerTab" type="button" aria-expanded="false" aria-controls="lostDrawer">lost & found ✦</button>
-  <aside class="lost-drawer" id="lostDrawer" aria-live="polite">
-    <h3>The Lost & Found</h3>
-    <p id="drawerText">Nothing seems lost… yet.</p>
-  </aside>
-
   <div class="modal" id="artModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
       <button class="modal-close" id="modalClose" type="button" aria-label="Close artwork">×</button>
@@ -158,7 +145,7 @@
       greetBtn.textContent = isShowing ? "hide info...?" : "more info about me...?!";
     });
 
-    const greetings = ["Welcome to My Gallery!", "A visitor has arrived…", "The gallery remembers you.", "Something is awake in here.", "Lost? Perhaps you are in the right place."];
+    const greetings = ["Welcome to My Gallery!", "A visitor has arrived…", "The gallery remembers you.", "Something is awake in here.", "The right door may open quietly."];
     document.getElementById("randomGreeting").textContent = greetings[Math.floor(Math.random() * greetings.length)];
 
     const moodBtn = document.getElementById("moodBtn");
@@ -175,7 +162,6 @@
     const modalSecret = document.getElementById("modalSecret");
     const artworks = [...document.querySelectorAll(".artwork")];
     const counter = document.getElementById("discoveryCounter");
-    const drawerText = document.getElementById("drawerText");
     const saved = JSON.parse(localStorage.getItem("galleryDiscoveries") || "[]");
     let lastArtwork = null;
 
@@ -184,8 +170,6 @@
     function updateCounter() {
       const found = document.querySelectorAll(".artwork.discovered").length;
       counter.textContent = found === artworks.length ? "All 9 secrets found ✦" : `Secrets found: ${found} / ${artworks.length}`;
-      if (found === 1) drawerText.textContent = "A single clue was returned to the drawer.";
-      if (found === artworks.length) drawerText.textContent = "Every relic has revealed itself. The drawer is complete.";
       localStorage.setItem("galleryDiscoveries", JSON.stringify([...artworks].map((a,i) => a.classList.contains("discovered") ? i : null).filter(i => i !== null)));
     }
 
@@ -204,7 +188,7 @@
     }
     function closeModal() { modal.classList.remove("open"); if (lastArtwork) lastArtwork.focus(); }
 
-    artworks.forEach((artwork,index) => {
+    artworks.forEach(artwork => {
       artwork.addEventListener("click", () => openModal(artwork));
       artwork.addEventListener("pointermove", event => {
         if (window.matchMedia("(pointer:coarse)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -221,14 +205,6 @@
     modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
     document.addEventListener("keydown", event => { if (event.key === "Escape" && modal.classList.contains("open")) closeModal(); });
 
-    const drawer = document.getElementById("lostDrawer");
-    const drawerTab = document.getElementById("drawerTab");
-    drawerTab.addEventListener("click", () => {
-      const open = drawer.classList.toggle("open");
-      drawerTab.setAttribute("aria-expanded", String(open));
-      drawerTab.textContent = open ? "close drawer ×" : "lost & found ✦";
-    });
-
     updateCounter();
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -241,7 +217,7 @@
       lastStar = now;
       const star = document.createElement("span");
       star.className = "star";
-      star.style.left = `${event.clientX - 2}px`; star.style.top = `${event.clientY - 2}px`;
+      star.style.left = `${event.clientX - 9}px`; star.style.top = `${event.clientY - 9}px`;
       document.body.appendChild(star); star.addEventListener("animationend", () => star.remove());
     });
 
